@@ -581,6 +581,14 @@ await check("Verses without explanations are noindex; private areas are disallow
   assert(/Sitemap: /.test(robots), "robots should point at the sitemap");
 });
 
+await check("Demo builds ask search engines not to index; launch builds don't", async () => {
+  const res = await http("/");
+  const demo = (await res.text()).includes("Viewing as");
+  const tag = res.headers.get("x-robots-tag") ?? "";
+  if (demo) assert(/noindex/.test(tag), `demo mode is on but X-Robots-Tag is "${tag}"`);
+  else assert(!/noindex/.test(tag), `demo mode is off but X-Robots-Tag is "${tag}"`);
+});
+
 // ================================================================ Mobile & accessibility
 
 section("Mobile and accessibility");

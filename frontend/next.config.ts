@@ -8,6 +8,14 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+/**
+ * While demo mode is on (same rule as `site.demoMode`), the site holds sample content and a role
+ * switcher, so every response asks search engines not to index it. This is decided at build time;
+ * setting NEXT_PUBLIC_DEMO_MODE=false and redeploying removes the header.
+ */
+const demoMode = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
+const demoHeaders = demoMode ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : [];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -21,7 +29,7 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [{ source: "/:path*", headers: [...securityHeaders, ...demoHeaders] }];
   },
 };
 

@@ -1,8 +1,8 @@
 # Launch acceptance results
 
-Run against http://localhost:3100 on 2026-12-14T08:43:06.648Z.
+Run against http://localhost:3100 on 2026-12-14T09:32:20.978Z.
 
-**45 of 45 checks passed.**
+**46 of 46 checks passed.**
 
 
 ## Navigation: Book > Chapter > Verse
@@ -69,6 +69,7 @@ Run against http://localhost:3100 on 2026-12-14T08:43:06.648Z.
 | Verse pages are server-rendered (Scripture and heading present without JavaScript) | Pass |
 | Sitemap lists published verses only | Pass |
 | Verses without explanations are noindex; private areas are disallowed | Pass |
+| Demo builds ask search engines not to index; launch builds don't | Pass |
 
 ## Mobile and accessibility
 
