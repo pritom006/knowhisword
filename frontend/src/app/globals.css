@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/*
+ * KnowHisWords design tokens.
+ * World: a well-used study Bible on a desk. Navy cloth binding, thin paper,
+ * gilt page edges and a ribbon bookmark. The chrome stays in quiet ink
+ * neutrals; gold is rare and marks the verse you are reading, premium and the
+ * main upgrade action. Every text/background pair meets WCAG AA.
+ */
+@theme {
+  /* Navy, from the cloth binding in the logo */
+  --color-night: #0a1d33; /* binding, deepest surface */
+  --color-navy: #0b2a4a; /* brand navy: headings, primary buttons */
+  --color-navy-700: #163c63;
+  --color-navy-500: #2f5a85;
+
+  /* Gilt, from the page edges */
+  --color-gilt: #d4a043; /* fills with dark text, the ribbon */
+  --color-gilt-soft: #f0d9a4; /* text on navy */
+  --color-gilt-deep: #8a5f10; /* gold as text on light: 5.5:1 */
+  --color-gilt-wash: #faf3e2; /* premium tint on light */
+
+  /* Ink neutral ramp */
+  --color-paper: #f5f7fa; /* page */
+  --color-sheet: #ffffff; /* cards and reading surfaces */
+  --color-raised: #eceff4; /* hover rows, inputs on paper */
+  --color-ink: #121c2b; /* primary text */
+  --color-slate: #4b5565; /* secondary text */
+  --color-mist: #6b7487; /* muted text and icons */
+  --color-rule: #e3e7ed; /* hairline, about 8% ink */
+  --color-rule-strong: #cdd3dc; /* control borders */
+
+  /* Printed page, used only for Scripture shown as a page of a Bible */
+  --color-leaf: #fbfaf6;
+
+  /* States, toned to the ramp */
+  --color-success: #1f6b4a;
+  --color-success-wash: #e8f3ed;
+  --color-danger: #b02a2a;
+  --color-danger-wash: #fbeded;
+  --color-info-wash: #edf2f8;
+
+  /* Type */
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-scripture: var(--font-literata), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius: controls 8, cards 16, nested = outer minus padding */
+  --radius-control: 0.5rem;
+  --radius-sheet: 1rem;
+
+  /* Neutral, small shadows on a light theme */
+  --shadow-sheet: 0 1px 2px rgb(17 24 39 / 0.05);
+  --shadow-lift: 0 1px 2px rgb(17 24 39 / 0.05), 0 8px 24px rgb(17 24 39 / 0.08);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 450ms var(--ease-out-quint) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-gilt-soft);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* Long-form reading text: Scripture and explanations */
+  .prose-reading {
+    font-family: var(--font-scripture);
+    font-size: 1.125rem;
+    line-height: 1.75;
+    max-width: 66ch;
+  }
+
+  .prose-legal {
+    max-width: 68ch;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .prose-legal h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+  .prose-legal p,
+  .prose-legal ul {
+    margin-bottom: 1rem;
+    color: var(--color-slate);
+  }
+  .prose-legal ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+}
+
+/*
+ * Signature: the ribbon bookmark. It marks the verse you are reading and is
+ * used nowhere else. A silk strip with a swallowtail end.
+ */
+.ribbon {
+  display: block;
+  width: 14px;
+  background: linear-gradient(90deg, #c08e35, var(--color-gilt) 45%, #b9862e);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
+  transform-origin: top;
+}
+.ribbon-drop {
+  animation: ribbon-drop 700ms var(--ease-out-quint) 250ms both;
+}
+@keyframes ribbon-drop {
+  from {
+    transform: scaleY(0.2);
+  }
+}
+
+/* Locked layers: bars that stand in for text the reader can't see yet */
+.ghost-line {
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--color-raised);
+}
+
+/* Verse page layers enter once, in order */
+.layer-enter {
+  animation: rise 450ms var(--ease-out-quint) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 120ms);
+}
+
+/* After upgrading, each newly opened layer is outlined once */
+.unlock-shine {
+  animation: unlock 1200ms var(--ease-out-quint) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 300ms);
+}
+@keyframes unlock {
+  0% {
+    box-shadow: 0 0 0 0 rgb(212 160 67 / 0);
+  }
+  35% {
+    box-shadow: 0 0 0 4px rgb(212 160 67 / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(212 160 67 / 0);
+  }
+}
+
+@keyframes picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

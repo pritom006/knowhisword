@@ -1,0 +1,5 @@
+.next
+node_modules
+src/data/scripture/*.json
+src/data/bible/books.json
+package-lock.json
